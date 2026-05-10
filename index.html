@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Swathi Kadiyam — Manual QA Tester</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue:    #1B4F8A;
+    --bluem:   #2E6DB4;
+    --bluel:   #E8F1FB;
+    --green:   #1A6B35;
+    --greenl:  #EBF5EE;
+    --amber:   #8B5E00;
+    --amberl:  #FEF8EC;
+    --dark:    #0F1A2E;
+    --body:    #2D3748;
+    --soft:    #718096;
+    --rule:    #E2E8F0;
+    --white:   #FFFFFF;
+    --offwhite:#F8FAFC;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--offwhite);
+    color: var(--body);
+    line-height: 1.7;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--rule);
+    padding: 0 5vw;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 60px;
+  }
+  .nav-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.1rem; color: var(--blue);
+    text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 2rem; }
+  .nav-links a {
+    font-size: 0.85rem; font-weight: 500;
+    color: var(--soft); text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--blue); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 80px 5vw 60px;
+    background: linear-gradient(135deg, #F0F6FF 0%, #FFFFFF 60%, #EBF5EE 100%);
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: -100px; right: -100px;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(27,79,138,0.06) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .hero::after {
+    content: '';
+    position: absolute; bottom: -80px; left: -80px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(26,107,53,0.05) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .hero-inner {
+    max-width: 760px;
+    animation: fadeUp 0.8s ease both;
+  }
+  .hero-tag {
+    display: inline-block;
+    background: var(--bluel); color: var(--blue);
+    font-size: 0.8rem; font-weight: 600;
+    padding: 4px 14px; border-radius: 20px;
+    margin-bottom: 1.5rem; letter-spacing: 0.04em;
+    animation: fadeUp 0.8s 0.1s ease both;
+  }
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2.4rem, 5vw, 3.8rem);
+    color: var(--dark); line-height: 1.15;
+    margin-bottom: 0.5rem;
+    animation: fadeUp 0.8s 0.15s ease both;
+  }
+  .hero h1 span { color: var(--blue); font-style: italic; }
+  .hero-role {
+    font-size: 1.1rem; color: var(--bluem); font-weight: 500;
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.8s 0.2s ease both;
+  }
+  .hero-desc {
+    font-size: 1rem; color: var(--body); max-width: 580px;
+    margin-bottom: 2rem; line-height: 1.8;
+    animation: fadeUp 0.8s 0.25s ease both;
+  }
+  .hero-badges {
+    display: flex; flex-wrap: wrap; gap: 0.6rem;
+    margin-bottom: 2.5rem;
+    animation: fadeUp 0.8s 0.3s ease both;
+  }
+  .badge {
+    background: var(--white); border: 1px solid var(--rule);
+    padding: 5px 14px; border-radius: 20px;
+    font-size: 0.8rem; font-weight: 500; color: var(--body);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  }
+  .badge.green { background: var(--greenl); border-color: #C3E6CB; color: var(--green); }
+  .badge.blue  { background: var(--bluel);  border-color: #BDD6F5; color: var(--blue); }
+  .hero-cta {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+    animation: fadeUp 0.8s 0.35s ease both;
+  }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 12px 24px; border-radius: 8px;
+    font-size: 0.9rem; font-weight: 600;
+    text-decoration: none; transition: all 0.2s;
+    cursor: pointer; border: none;
+  }
+  .btn-primary { background: var(--blue); color: white; }
+  .btn-primary:hover { background: var(--bluem); transform: translateY(-1px); box-shadow: 0 4px 14px rgba(27,79,138,0.3); }
+  .btn-outline { background: white; color: var(--blue); border: 1.5px solid var(--blue); }
+  .btn-outline:hover { background: var(--bluel); transform: translateY(-1px); }
+
+  /* ── SECTION BASE ── */
+  section { padding: 80px 5vw; }
+  .section-label {
+    font-size: 0.75rem; font-weight: 600; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--bluem);
+    margin-bottom: 0.5rem;
+  }
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    color: var(--dark); margin-bottom: 0.75rem; line-height: 1.25;
+  }
+  .section-sub { font-size: 0.95rem; color: var(--soft); max-width: 520px; margin-bottom: 3rem; }
+  .divider { width: 48px; height: 3px; background: var(--blue); border-radius: 2px; margin: 1rem 0 2.5rem; }
+
+  /* ── ABOUT ── */
+  .about { background: white; }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
+  .about-text p { font-size: 0.95rem; line-height: 1.85; color: var(--body); margin-bottom: 1rem; }
+  .about-text p strong { color: var(--dark); }
+  .about-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .stat-card {
+    background: var(--offwhite); border: 1px solid var(--rule);
+    border-radius: 12px; padding: 1.25rem;
+    text-align: center;
+  }
+  .stat-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2rem; color: var(--blue); line-height: 1;
+    margin-bottom: 0.25rem;
+  }
+  .stat-label { font-size: 0.8rem; color: var(--soft); font-weight: 500; }
+
+  /* ── SKILLS ── */
+  .skills { background: var(--offwhite); }
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.25rem; }
+  .skill-card {
+    background: white; border: 1px solid var(--rule);
+    border-radius: 12px; padding: 1.5rem;
+    transition: all 0.2s;
+    border-top: 3px solid transparent;
+  }
+  .skill-card:hover { border-top-color: var(--blue); box-shadow: 0 4px 20px rgba(0,0,0,0.08); transform: translateY(-2px); }
+  .skill-icon { font-size: 1.5rem; margin-bottom: 0.75rem; }
+  .skill-title { font-weight: 600; font-size: 0.9rem; color: var(--dark); margin-bottom: 0.5rem; }
+  .skill-items { font-size: 0.82rem; color: var(--soft); line-height: 1.7; }
+
+  /* ── EXPERIENCE ── */
+  .experience { background: white; }
+  .exp-card {
+    background: var(--offwhite); border: 1px solid var(--rule);
+    border-radius: 14px; padding: 2rem;
+    margin-bottom: 1.5rem; position: relative;
+    border-left: 4px solid var(--blue);
+  }
+  .exp-header { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.5rem; }
+  .exp-company { font-family: 'DM Serif Display', serif; font-size: 1.15rem; color: var(--dark); }
+  .exp-dates { font-size: 0.8rem; color: var(--soft); background: white; border: 1px solid var(--rule); padding: 3px 10px; border-radius: 20px; font-weight: 500; }
+  .exp-role { font-size: 0.85rem; color: var(--bluem); font-weight: 600; margin-bottom: 0.25rem; }
+  .exp-location { font-size: 0.8rem; color: var(--soft); margin-bottom: 1rem; }
+  .exp-bullets { list-style: none; }
+  .exp-bullets li {
+    font-size: 0.88rem; color: var(--body); line-height: 1.75;
+    padding-left: 1.2rem; position: relative; margin-bottom: 0.4rem;
+  }
+  .exp-bullets li::before { content: '→'; position: absolute; left: 0; color: var(--blue); font-size: 0.8rem; top: 3px; }
+
+  /* ── PROJECT ── */
+  .project-section { background: var(--offwhite); }
+  .project-card {
+    background: white; border: 1px solid var(--rule);
+    border-radius: 14px; overflow: hidden;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 0;
+  }
+  .project-content { padding: 2.5rem; }
+  .project-tag {
+    display: inline-block; background: var(--greenl); color: var(--green);
+    font-size: 0.75rem; font-weight: 600; padding: 3px 12px;
+    border-radius: 20px; margin-bottom: 1rem;
+  }
+  .project-title { font-family: 'DM Serif Display', serif; font-size: 1.4rem; color: var(--dark); margin-bottom: 0.75rem; }
+  .project-desc { font-size: 0.88rem; color: var(--body); line-height: 1.8; margin-bottom: 1.25rem; }
+  .project-techs { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .tech-chip { background: var(--bluel); color: var(--blue); font-size: 0.75rem; font-weight: 600; padding: 3px 10px; border-radius: 6px; }
+  .project-visual {
+    background: linear-gradient(135deg, var(--bluel) 0%, #C7DDF7 100%);
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column; gap: 1rem; padding: 2rem;
+    min-height: 280px;
+  }
+  .project-visual-icon { font-size: 4rem; }
+  .project-visual-text { font-size: 0.8rem; color: var(--blue); font-weight: 600; text-align: center; }
+
+  /* ── TEST CASES ── */
+  .testcases { background: white; }
+  .tc-table { width: 100%; border-collapse: collapse; font-size: 0.83rem; }
+  .tc-table th {
+    background: var(--blue); color: white;
+    padding: 10px 14px; text-align: left;
+    font-weight: 600; font-size: 0.78rem;
+  }
+  .tc-table th:first-child { border-radius: 8px 0 0 0; }
+  .tc-table th:last-child  { border-radius: 0 8px 0 0; }
+  .tc-table td { padding: 9px 14px; border-bottom: 1px solid var(--rule); color: var(--body); vertical-align: top; line-height: 1.55; }
+  .tc-table tr:nth-child(even) td { background: var(--offwhite); }
+  .tc-table tr:hover td { background: var(--bluel); }
+  .pass  { background: var(--greenl); color: var(--green); padding: 2px 10px; border-radius: 12px; font-size: 0.75rem; font-weight: 600; white-space: nowrap; }
+  .fail  { background: #FEE2E2; color: #991B1B; padding: 2px 10px; border-radius: 12px; font-size: 0.75rem; font-weight: 600; white-space: nowrap; }
+  .tc-intro { background: var(--amberl); border-left: 3px solid var(--amber); padding: 1rem 1.25rem; border-radius: 0 8px 8px 0; margin-bottom: 1.5rem; font-size: 0.88rem; color: var(--amber); }
+
+  /* ── CERTIFICATIONS ── */
+  .certs { background: var(--offwhite); }
+  .cert-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
+  .cert-card {
+    background: white; border: 1px solid var(--rule);
+    border-radius: 12px; padding: 1.5rem;
+    display: flex; flex-direction: column; gap: 0.5rem;
+    transition: all 0.2s;
+  }
+  .cert-card:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.08); transform: translateY(-2px); }
+  .cert-icon { font-size: 1.8rem; }
+  .cert-name { font-weight: 600; font-size: 0.88rem; color: var(--dark); line-height: 1.4; }
+  .cert-org  { font-size: 0.78rem; color: var(--soft); }
+
+  /* ── CONTACT ── */
+  .contact {
+    background: var(--dark); color: white;
+    text-align: center; padding: 80px 5vw;
+  }
+  .contact .section-label { color: #90CDF4; }
+  .contact .section-title { color: white; }
+  .contact-desc { color: #A0AEC0; max-width: 480px; margin: 0 auto 2.5rem; font-size: 0.95rem; }
+  .contact-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 1rem; }
+  .contact-link {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15);
+    color: white; text-decoration: none;
+    padding: 10px 22px; border-radius: 8px;
+    font-size: 0.88rem; font-weight: 500;
+    transition: all 0.2s;
+  }
+  .contact-link:hover { background: rgba(255,255,255,0.15); transform: translateY(-1px); }
+  .available-tag {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(26,107,53,0.3); border: 1px solid rgba(26,107,53,0.5);
+    color: #68D391; padding: 5px 16px; border-radius: 20px;
+    font-size: 0.8rem; font-weight: 600; margin-bottom: 2rem;
+  }
+  .dot { width: 7px; height: 7px; background: #68D391; border-radius: 50%; animation: pulse 1.5s infinite; }
+
+  /* ── FOOTER ── */
+  footer { background: #0A1628; color: #4A5568; text-align: center; padding: 1.5rem; font-size: 0.8rem; }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50%       { opacity: 0.4; }
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    .about-grid { grid-template-columns: 1fr; }
+    .project-card { grid-template-columns: 1fr; }
+    .project-visual { min-height: 160px; }
+    .nav-links { display: none; }
+    .tc-table { font-size: 0.75rem; }
+    .tc-table td, .tc-table th { padding: 7px 8px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-name">Swathi Kadiyam</a>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#experience">Experience</a>
+    <a href="#project">Project</a>
+    <a href="#testcases">Test Cases</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <span class="hero-tag">👋 Open to Work — Bengaluru</span>
+    <h1>Hi, I am <span>Swathi Kadiyam</span></h1>
+    <p class="hero-role">Manual QA Tester &nbsp;·&nbsp; Software Quality Assurance &nbsp;·&nbsp; Technical Support</p>
+    <p class="hero-desc">
+      Entry-level QA professional with 2+ years of experience writing Python and SQL solutions
+      for Chegg Inc., a US-based company. I think logically, care about correctness,
+      and am ready to contribute to software quality from day one.
+    </p>
+    <div class="hero-badges">
+      <span class="badge blue">Manual Testing</span>
+      <span class="badge blue">SDLC &amp; STLC</span>
+      <span class="badge blue">Test Case Design</span>
+      <span class="badge blue">Bug Reporting</span>
+      <span class="badge blue">Jira</span>
+      <span class="badge green">Python</span>
+      <span class="badge green">SQL</span>
+      <span class="badge green">AWS Certified</span>
+    </div>
+    <div class="hero-cta">
+      <a href="#contact" class="btn btn-primary">📩 Contact Me</a>
+      <a href="#testcases" class="btn btn-outline">📋 See My Work</a>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="section-label">About Me</div>
+  <div class="section-title">Who I am</div>
+  <div class="divider"></div>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>
+        My name is Swathi Kadiyam and I am from Bengaluru, Karnataka.
+        I completed my <strong>B.Tech in Electronics and Communication Engineering</strong>
+        from PACE Institute of Technology and Sciences in 2024 with a CGPA of 7.82.
+      </p>
+      <p>
+        For 2+ years I worked with <strong>Chegg Inc.</strong> — a US-based education technology company —
+        as a Subject Matter Expert writing Python and SQL programming solutions for students.
+        I solved 400+ problems every month and maintained <strong>90%+ accuracy</strong>
+        verified through Chegg's quality system.
+      </p>
+      <p>
+        This experience gave me a strong logical thinking mindset and attention to correctness —
+        which are exactly the core skills needed in <strong>Manual QA Testing</strong>.
+        I am now ready to bring these skills into a software testing environment.
+      </p>
+      <p>
+        I hold an <strong>AWS Cloud Foundations</strong> certification and Python certifications
+        from Infosys Springboard and Code Tantra.
+      </p>
+    </div>
+    <div class="about-stats">
+      <div class="stat-card">
+        <div class="stat-num">2+</div>
+        <div class="stat-label">Years of Work Experience</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">90%+</div>
+        <div class="stat-label">Accuracy Rate at Chegg</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">400+</div>
+        <div class="stat-label">Solutions Written Monthly</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">3</div>
+        <div class="stat-label">Certifications Completed</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="skills" id="skills">
+  <div class="section-label">What I Know</div>
+  <div class="section-title">Technical Skills</div>
+  <div class="divider"></div>
+  <div class="skills-grid">
+    <div class="skill-card">
+      <div class="skill-icon">🧪</div>
+      <div class="skill-title">Testing &amp; QA</div>
+      <div class="skill-items">Manual Testing · Functional Testing · Test Case Design · Bug Reporting · SDLC · STLC · Smoke Testing · Regression Testing · UAT</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🛠️</div>
+      <div class="skill-title">Tools</div>
+      <div class="skill-items">Jira · MS Excel · VS Code · Windows OS · Remote Desktop · GitHub</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">💻</div>
+      <div class="skill-title">Programming</div>
+      <div class="skill-items">Python (Pandas, NumPy) · SQL · MySQL · C</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">☁️</div>
+      <div class="skill-title">Cloud</div>
+      <div class="skill-items">AWS Cloud Foundations · Certified by Amazon Web Services</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">💡</div>
+      <div class="skill-title">Soft Skills</div>
+      <div class="skill-items">Logical thinking · High accuracy · Fast learner · Self-disciplined · Works independently · Remote work experience</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">📊</div>
+      <div class="skill-title">Testing Techniques</div>
+      <div class="skill-items">Boundary Value Analysis · Equivalence Partitioning · Positive &amp; Negative Testing · Exploratory Testing · End-to-End Testing</div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="experience" id="experience">
+  <div class="section-label">My Work History</div>
+  <div class="section-title">Experience</div>
+  <div class="divider"></div>
+
+  <div class="exp-card">
+    <div class="exp-header">
+      <div>
+        <div class="exp-company">Chegg Inc.</div>
+        <div class="exp-role">Subject Matter Expert — Python &amp; SQL</div>
+        <div class="exp-location">📍 Remote (Night Shift) &nbsp;·&nbsp; US-based Ed-Tech Company &nbsp;·&nbsp; Contract</div>
+      </div>
+      <span class="exp-dates">Jan 2024 – Feb 2026</span>
+    </div>
+    <ul class="exp-bullets">
+      <li>Wrote Python and SQL programming solutions for student questions on Chegg's education platform — 400+ solutions every month</li>
+      <li>Maintained 90%+ accuracy across all submissions, verified through Chegg's internal quality check system</li>
+      <li>Solved problems covering Python data structures, SQL queries, logic building, and core algorithm design</li>
+      <li>Worked independently under a formal contract in a remote night-shift setup with zero supervision</li>
+      <li>Built strong code correctness and logical thinking skills directly applicable to QA testing workflows</li>
+    </ul>
+  </div>
+
+  <div class="exp-card" style="border-left-color: var(--green);">
+    <div class="exp-header">
+      <div>
+        <div class="exp-company">Verzeo</div>
+        <div class="exp-role">Machine Learning Intern</div>
+        <div class="exp-location">📍 Remote</div>
+      </div>
+      <span class="exp-dates">Aug 2022 – Sep 2022</span>
+    </div>
+    <ul class="exp-bullets">
+      <li>Analysed and cleaned real-world datasets using Python (Pandas, NumPy) to prepare data for ML model training</li>
+      <li>Found and fixed data inconsistencies; helped debug ML scripts to improve prediction accuracy</li>
+    </ul>
+  </div>
+</section>
+
+<!-- PROJECT -->
+<section class="project-section" id="project">
+  <div class="section-label">What I Built</div>
+  <div class="section-title">Project</div>
+  <div class="divider"></div>
+  <div class="project-card">
+    <div class="project-content">
+      <span class="project-tag">Personal Project</span>
+      <div class="project-title">Rainfall Prediction Using Linear Regression</div>
+      <p class="project-desc">
+        Built a machine learning model to predict rainfall based on historical weather data.
+        The key focus was on the <strong>testing side</strong> — I designed test cases to check
+        if the model gave correct predictions by comparing expected vs actual outputs.
+        I also tested with edge cases (very high and very low values) to find boundary errors.
+        This process — writing test cases, running them, comparing results, fixing errors —
+        is exactly what a QA tester does in software projects.
+      </p>
+      <div class="project-techs">
+        <span class="tech-chip">Python</span>
+        <span class="tech-chip">Linear Regression</span>
+        <span class="tech-chip">Pandas</span>
+        <span class="tech-chip">NumPy</span>
+        <span class="tech-chip">Functional Testing</span>
+        <span class="tech-chip">Test Case Design</span>
+      </div>
+    </div>
+    <div class="project-visual">
+      <div class="project-visual-icon">🌧️</div>
+      <div class="project-visual-text">Rainfall Prediction Model<br>with QA Testing Applied</div>
+    </div>
+  </div>
+</section>
+
+<!-- TEST CASES -->
+<section class="testcases" id="testcases">
+  <div class="section-label">Real QA Work</div>
+  <div class="section-title">Sample Test Cases</div>
+  <div class="divider"></div>
+  <div class="tc-intro">
+    📋 These are sample manual test cases I wrote for a login page — showing how I think as a QA tester.
+    Each test case has steps, expected result, and pass/fail status.
+  </div>
+  <div style="overflow-x:auto;">
+  <table class="tc-table">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Test Case Name</th>
+        <th>Steps</th>
+        <th>Expected Result</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>TC01</td>
+        <td>Valid login</td>
+        <td>Enter correct email + password → Click Login</td>
+        <td>User goes to home page successfully</td>
+        <td><span class="pass">PASS</span></td>
+      </tr>
+      <tr>
+        <td>TC02</td>
+        <td>Wrong password</td>
+        <td>Enter correct email + wrong password → Click Login</td>
+        <td>Error message: "Wrong password" appears</td>
+        <td><span class="pass">PASS</span></td>
+      </tr>
+      <tr>
+        <td>TC03</td>
+        <td>Wrong email</td>
+        <td>Enter wrong email + correct password → Click Login</td>
+        <td>Error message: "Account not found" appears</td>
+        <td><span class="pass">PASS</span></td>
+      </tr>
+      <tr>
+        <td>TC04</td>
+        <td>Empty email field</td>
+        <td>Leave email blank → Click Login</td>
+        <td>Error message: "Please enter email" appears</td>
+        <td><span class="pass">PASS</span></td>
+      </tr>
+      <tr>
+        <td>TC05</td>
+        <td>Empty password field</td>
+        <td>Enter email → Leave password blank → Click Login</td>
+        <td>Error message: "Please enter password" appears</td>
+        <td><span class="pass">PASS</span></td>
+      </tr>
+      <tr>
+        <td>TC06</td>
+        <td>Both fields empty</td>
+        <td>Leave both email and password blank → Click Login</td>
+        <td>Error message for both fields appears</td>
+        <td><span class="pass">PASS</span></td>
+      </tr>
+      <tr>
+        <td>TC07</td>
+        <td>Invalid email format</td>
+        <td>Enter "swathi" without @gmail.com → Click Login</td>
+        <td>Error message: "Invalid email format" appears</td>
+        <td><span class="pass">PASS</span></td>
+      </tr>
+      <tr>
+        <td>TC08</td>
+        <td>Forgot password link</td>
+        <td>Click "Forgot Password" link</td>
+        <td>User is taken to password reset page</td>
+        <td><span class="pass">PASS</span></td>
+      </tr>
+      <tr>
+        <td>TC09</td>
+        <td>3 wrong attempts</td>
+        <td>Enter wrong password 3 times in a row</td>
+        <td>Account is temporarily locked with message shown</td>
+        <td><span class="fail">FAIL</span></td>
+      </tr>
+      <tr>
+        <td>TC10</td>
+        <td>Login on mobile</td>
+        <td>Open app on phone → Enter correct details → Login</td>
+        <td>User goes to home page on mobile screen</td>
+        <td><span class="pass">PASS</span></td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section class="certs" id="certs">
+  <div class="section-label">Credentials</div>
+  <div class="section-title">Certifications</div>
+  <div class="divider"></div>
+  <div class="cert-grid">
+    <div class="cert-card">
+      <div class="cert-icon">☁️</div>
+      <div class="cert-name">AWS Cloud Foundations</div>
+      <div class="cert-org">Amazon Web Services</div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon">🐍</div>
+      <div class="cert-name">Python Programming</div>
+      <div class="cert-org">Code Tantra</div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon">💡</div>
+      <div class="cert-name">Programming Fundamentals Using Python</div>
+      <div class="cert-org">Infosys Springboard</div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon">🎓</div>
+      <div class="cert-name">B.Tech — Electronics &amp; Communication Engineering</div>
+      <div class="cert-org">PACE Institute of Technology &amp; Sciences · CGPA 7.82</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="section-label">Get In Touch</div>
+  <div class="section-title">Let's Connect</div>
+  <div style="display:flex;justify-content:center;margin:1rem 0 1.5rem;">
+    <span class="available-tag"><span class="dot"></span> Immediately Available · Bengaluru</span>
+  </div>
+  <p class="contact-desc">
+    I am actively looking for an entry-level Manual QA Tester role in Bengaluru.
+    If you have an opening or know someone hiring, I would love to connect.
+  </p>
+  <div class="contact-links">
+    <a href="mailto:swathikadiyam8@gmail.com" class="contact-link">📧 swathikadiyam8@gmail.com</a>
+    <a href="tel:+918143141232" class="contact-link">📞 +91-8143141232</a>
+    <a href="https://linkedin.com/in/kadiyamswathi7777" target="_blank" class="contact-link">🔗 LinkedIn Profile</a>
+  </div>
+</section>
+
+<footer>
+  Built with care · Swathi Kadiyam · Manual QA Tester · Bengaluru 2025
+</footer>
+
+</body>
+</html>
